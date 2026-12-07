@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Veterinary PIMS for US Clinics | PMS4Vet Visit Route</title>
+<meta name="description" content="Follow one patient visit through PMS4Vet, the cloud veterinary PIMS for US clinics: booking, records, lab, pharmacy and billing on a single record.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PMS4Vet: One Visit, One Route, One Record">
+<meta property="og:description" content="How US vet clinics run the whole visit in one browser-based veterinary PIMS.">
+<meta property="og:image" content="https://pms4vet.com/images/marketing/calendar-960.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"PMS4Vet","applicationCategory":"BusinessApplication","applicationSubCategory":"Veterinary practice management software","operatingSystem":"Web browser","url":"https://pms4vet.com/en-us","description":"Cloud veterinary practice management software for independent vet clinics, small practices and animal hospitals.","offers":[
+{"@type":"Offer","name":"Starter","price":"49","priceCurrency":"USD"},
+{"@type":"Offer","name":"Professional","price":"99","priceCurrency":"USD"},
+{"@type":"Offer","name":"Enterprise","price":"199","priceCurrency":"USD"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How long is the PMS4Vet free trial?","acceptedAnswer":{"@type":"Answer","text":"Every plan begins with a 30-day free trial, and nothing is charged until a plan is chosen."}},
+{"@type":"Question","name":"Does a US clinic need to install PMS4Vet?","acceptedAnswer":{"@type":"Answer","text":"No. It is cloud software that opens in a web browser on a desktop, tablet or phone."}},
+{"@type":"Question","name":"Can several branches share one account?","acceptedAnswer":{"@type":"Answer","text":"Yes. Multi-branch management comes with the Enterprise plan, and branches can share stock."}},
+{"@type":"Question","name":"Who owns the clinic data?","acceptedAnswer":{"@type":"Answer","text":"The practice does. Records stay the practice's property, are not sold, and can be exported while the account is open."}},
+{"@type":"Question","name":"Is there a cancellation fee?","acceptedAnswer":{"@type":"Answer","text":"No. There is no fee and no notice period. Cancelling closes the account straight away, so export data first."}},
+{"@type":"Question","name":"Can pet owners view records?","acceptedAnswer":{"@type":"Answer","text":"Yes. The pet parent portal, included from Starter, shows owners only the visits the practice marks as shared."}}]}
+]}
+</script>
+<style>
+:root{
+  --paper:#F3EFE6;--paper2:#EAE4D6;--ink:#26302D;--muted:#5D6762;
+  --head:#1E4D40;
+  --red:#E4572E;--teal:#149E8E;--sun:#F0A202;--violet:#7B4FA0;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:17px;overflow-x:hidden;
+  background-image:radial-gradient(rgba(30,77,64,.09) 1px,transparent 1px);background-size:22px 22px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Red Hat Display",sans-serif;color:var(--head);font-style:normal;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,5.4vw,4.4rem);font-weight:900}
+h2{font-size:clamp(1.9rem,3.8vw,3rem);font-weight:900}
+h3{font-size:1.28rem;font-weight:700;letter-spacing:-.01em}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+section{padding:110px 0;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--muted);margin-bottom:18px}
+.kicker i{width:26px;height:6px;border-radius:6px;background:var(--red);display:inline-block}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(243,239,230,.86);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Red Hat Display";font-weight:900;font-size:1.2rem;color:var(--head);text-decoration:none}
+.logo b{width:30px;height:30px;border-radius:50%;border:5px solid var(--red);display:inline-block;position:relative}
+.logo b::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ink)}
+.bar nav{display:flex;gap:6px}
+.bar nav a{text-decoration:none;padding:8px 14px;border-radius:30px;font-weight:600;font-size:.92rem;transition:background .3s}
+.bar nav a:hover{background:var(--paper2)}
+
+/* hero */
+.hero{padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero p.lead{font-size:1.15rem;color:var(--muted);margin:24px 0 32px;max-width:540px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:40px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--red)}
+.mapcard{background:#FBF9F4;border:2px solid var(--ink);border-radius:26px;padding:22px;box-shadow:12px 12px 0 var(--ink);transform:perspective(1200px) rotateY(-9deg) rotateX(5deg);transition:transform .8s var(--ease)}
+.mapcard:hover{transform:perspective(1200px) rotateY(0) rotateX(0)}
+.mapcard .legend{display:flex;justify-content:space-between;margin-bottom:8px;color:var(--muted)}
+.mapcard svg{width:100%;height:auto}
+.route-line{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s var(--ease) forwards}
+.l2{animation-delay:.5s}.l3{animation-delay:.9s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.stn{fill:#FBF9F4;stroke:var(--ink);stroke-width:4;opacity:0;animation:pop .5s var(--ease) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.stn{transform-box:fill-box;transform-origin:center}
+.lbl{font-family:"JetBrains Mono";font-size:13px;font-weight:700;fill:var(--ink)}
+
+/* ribbon */
+.ribbon{background:var(--ink);color:var(--paper);overflow:hidden;padding:16px 0;border-block:2px solid var(--ink)}
+.ribbon .track{display:flex;gap:46px;white-space:nowrap;animation:slide 38s linear infinite;width:max-content}
+.ribbon span{display:inline-flex;align-items:center;gap:12px}
+.ribbon span::before{content:"";width:12px;height:12px;border-radius:50%;border:3px solid var(--sun)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.about p{margin-bottom:18px;color:var(--ink)}
+.about p a{color:var(--head);font-weight:600;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px}
+.scatter{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.scatter div{border:2px dashed var(--muted);border-radius:16px;padding:18px 14px;text-align:center;font-weight:600;color:var(--muted);transition:all .5s var(--ease)}
+.scatter.merge div{border-style:solid;border-color:var(--teal);color:var(--head);background:#fff}
+.scatter div small{display:block;font-weight:400;font-size:.82rem}
+
+/* route */
+.route{background:var(--paper2);border-block:2px solid var(--ink)}
+.route header{max-width:720px;margin-bottom:60px}
+.line{position:relative;padding-left:70px}
+.line::before{content:"";position:absolute;left:22px;top:10px;bottom:10px;width:10px;border-radius:10px;background:linear-gradient(var(--red) 0 33%,var(--teal) 33% 66%,var(--violet) 66%)}
+.stop{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:70px}
+.stop:last-child{margin-bottom:0}
+.stop::before{content:"";position:absolute;left:-60px;top:22px;width:30px;height:30px;border-radius:50%;background:#FBF9F4;border:6px solid var(--ink)}
+.stop .code{display:inline-block;background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:6px;margin-bottom:12px}
+.stop ul{list-style:none;margin-top:14px}
+.stop li{padding:8px 0 8px 28px;position:relative;border-top:1px solid rgba(38,48,45,.15)}
+.stop li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:14px;border-radius:50%;border:3px solid var(--teal)}
+.shot{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;box-shadow:8px 8px 0 var(--sun);max-width:560px;justify-self:end;transition:transform .6s var(--ease)}
+.shot:hover{transform:perspective(900px) rotateY(-6deg) translateY(-4px)}
+.shot img{width:100%;height:auto}
+.stop.flip .shot{order:-1;justify-self:start;box-shadow:-8px 8px 0 var(--violet)}
+.stop.flip .shot:hover{transform:perspective(900px) rotateY(6deg) translateY(-4px)}
+
+/* roles */
+.roles .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.chip{background:#FBF9F4;border:2px solid var(--ink);border-radius:20px;padding:24px 20px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.chip:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 0 -4px var(--teal)}
+.chip .dot{width:38px;height:38px;border-radius:50%;margin-bottom:14px;border:6px solid}
+.chip p{color:var(--muted);font-size:.95rem;margin-top:6px}
+.wide{grid-column:span 2;background:var(--head);color:var(--paper)}
+.wide h3{color:#fff}
+.wide p{color:#D6E3DC}
+
+/* plans */
+.plans{background:var(--ink);color:var(--paper)}
+.plans h2,.plans h3{color:#fff}
+.plans header p{color:#C9D1CD;max-width:640px;margin-top:16px}
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:56px 0 40px;perspective:1400px}
+.ticket{background:#FBF9F4;color:var(--ink);border-radius:22px;padding:30px 26px;position:relative;transition:transform .6s var(--ease);transform-style:preserve-3d}
+.ticket:hover{transform:rotateX(6deg) rotateY(-6deg) translateY(-8px)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:118px;width:26px;height:26px;border-radius:50%;background:var(--ink)}
+.ticket::before{left:-13px}.ticket::after{right:-13px}
+.ticket h3{color:var(--head)}
+.ticket .price{font-family:"Red Hat Display";font-weight:900;font-size:2.6rem;color:var(--head);margin:10px 0 2px}
+.ticket .price small{font-size:1rem;font-weight:500;color:var(--muted)}
+.ticket hr{border:none;border-top:2px dashed rgba(38,48,45,.3);margin:20px 0}
+.ticket ul{list-style:none}
+.ticket li{padding:5px 0 5px 24px;position:relative;font-size:.95rem}
+.ticket li::before{content:"";position:absolute;left:0;top:13px;width:12px;height:4px;border-radius:4px;background:var(--red)}
+.ticket .band{height:10px;border-radius:10px;margin-bottom:18px}
+.ticket.pop{outline:4px solid var(--sun);outline-offset:-4px}
+.tag{position:absolute;top:18px;right:18px;background:var(--sun);color:var(--ink);padding:4px 10px;border-radius:20px}
+.addons{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:38px}
+.addons span{border:2px solid #4A5753;border-radius:30px;padding:8px 16px;font-size:.92rem}
+.btn.light{border-color:var(--paper);background:var(--paper);color:var(--ink)}
+.note{color:#A9B3AE;font-size:.88rem;margin-top:18px}
+
+/* setup */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:50px;border:2px solid var(--ink);border-radius:24px;overflow:hidden;background:#FBF9F4}
+.step{padding:34px 28px;border-right:2px solid var(--ink);position:relative}
+.step:last-child{border-right:none}
+.step .n{font-family:"Red Hat Display";font-weight:900;font-size:4rem;line-height:1;color:transparent;-webkit-text-stroke:2px var(--red);margin-bottom:14px}
+.step p{color:var(--muted);margin-top:8px}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+details{border-bottom:2px solid var(--ink);padding:20px 0}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:"Red Hat Display";font-weight:700;font-size:1.15rem;color:var(--head)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"JetBrains Mono";font-size:1.4rem;transition:transform .4s var(--ease);flex-shrink:0}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--muted)}
+
+footer{border-top:2px solid var(--ink);padding:40px 0;font-size:.92rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1024px){.roles .grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:880px){
+  section{padding:80px 0}
+  .hero .wrap,.about .wrap,.faq .wrap,.stop,.tickets,.steps{grid-template-columns:1fr}
+  .mapcard{transform:none;box-shadow:8px 8px 0 var(--ink)}
+  .stop .shot,.stop.flip .shot{order:2;justify-self:stretch}
+  .step{border-right:none;border-bottom:2px solid var(--ink)}
+  .step:last-child{border-bottom:none}
+  .bar nav a:not(:last-child){display:none}
+}
+@media (max-width:560px){
+  .roles .grid{grid-template-columns:1fr}.wide{grid-column:auto}
+  .line{padding-left:46px}.line::before{left:12px}.stop::before{left:-44px;width:24px;height:24px;border-width:5px}
+  .scatter{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .route-line{stroke-dashoffset:0}.stn{opacity:1}.rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="logo" href="#top"><b></b>PMS4Vet</a>
+  <nav aria-label="Page sections">
+    <a href="#route">The route</a>
+    <a href="#plans">US plans</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</div></div>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="rv">
+    <div class="kicker mono"><i></i>Line US · Cloud veterinary PIMS</div>
+    <h1>One visit, one route, one record for American vet clinics</h1>
+    <p class="lead">Picture every appointment as a train ride. It boards at the front desk, stops in the exam room, the lab and the pharmacy, and arrives at the invoice without anyone retyping a thing. That is the idea behind PMS4Vet, a practice system that runs entirely in the browser.</p>
+    <div class="btns">
+      <a class="btn solid" href="#route">Follow the visit route</a>
+      <a class="btn" href="#plans">Compare plans</a>
+    </div>
+  </div>
+  <div class="mapcard rv" aria-hidden="true">
+    <div class="legend mono"><span>Visit network</span><span>All lines · one record</span></div>
+    <svg viewBox="0 0 520 380" role="img">
+      <path class="route-line" stroke="#E4572E" d="M40 320 L150 320 Q190 320 210 280 L260 180 Q280 140 320 140 L480 140"/>
+      <path class="route-line l2" stroke="#149E8E" d="M60 60 L180 60 Q220 60 240 100 L260 180 Q275 230 320 240 L470 240"/>
+      <path class="route-line l3" stroke="#7B4FA0" d="M320 340 L320 240 L320 140 L320 50"/>
+      <circle class="stn" cx="40" cy="320" r="11" style="animation-delay:1.2s"/>
+      <circle class="stn" cx="150" cy="320" r="11" style="animation-delay:1.4s"/>
+      <circle class="stn" cx="260" cy="180" r="15" style="animation-delay:1.6s"/>
+      <circle class="stn" cx="320" cy="140" r="13" style="animation-delay:1.8s"/>
+      <circle class="stn" cx="320" cy="240" r="13" style="animation-delay:2s"/>
+      <circle class="stn" cx="480" cy="140" r="11" style="animation-delay:2.2s"/>
+      <circle class="stn" cx="470" cy="240" r="11" style="animation-delay:2.3s"/>
+      <circle class="stn" cx="60" cy="60" r="11" style="animation-delay:2.4s"/>
+      <circle class="stn" cx="320" cy="50" r="11" style="animation-delay:2.5s"/>
+      <text class="lbl" x="20" y="352">BOOK</text>
+      <text class="lbl" x="118" y="352">CHECK-IN</text>
+      <text class="lbl" x="150" y="186">CONSULT</text>
+      <text class="lbl" x="336" y="128">LAB</text>
+      <text class="lbl" x="336" y="266">PHARMACY</text>
+      <text class="lbl" x="438" y="120">INVOICE</text>
+      <text class="lbl" x="420" y="272">PORTAL</text>
+      <text class="lbl" x="40" y="40">REMINDERS</text>
+      <text class="lbl" x="336" y="40">IMAGING</text>
+      <circle r="8" fill="#F0A202" stroke="#26302D" stroke-width="3">
+        <animateMotion dur="7s" repeatCount="indefinite" begin="2.6s" path="M40 320 L150 320 Q190 320 210 280 L260 180 Q280 140 320 140 L480 140"/>
+      </circle>
+    </svg>
+  </div>
+</div></section>
+
+<div class="ribbon" aria-hidden="true"><div class="track mono">
+  <span>Appointments</span><span>Patient records</span><span>Consultations</span><span>Laboratory</span><span>Pharmacy</span><span>Inpatient ward</span><span>Billing</span><span>Pet parent portal</span><span>Reports</span><span>Branches</span>
+  <span>Appointments</span><span>Patient records</span><span>Consultations</span><span>Laboratory</span><span>Pharmacy</span><span>Inpatient ward</span><span>Billing</span><span>Pet parent portal</span><span>Reports</span><span>Branches</span>
+</div></div>
+
+<section class="about"><div class="wrap">
+  <div class="rv">
+    <div class="kicker mono"><i style="background:var(--teal)"></i>Why a single line matters</div>
+    <h2>A clinic day should not need four maps</h2>
+    <div class="scatter" id="scatter">
+      <div>Paper diary<small>bookings</small></div>
+      <div>Lab notebook<small>results</small></div>
+      <div>Cash till<small>payments</small></div>
+    </div>
+  </div>
+  <div class="rv">
+    <p>Plenty of small animal practices across the United States still split their day between a booking diary, a separate lab log, a dispensing shelf with its own count and a till that knows nothing about the exam room. Each handoff is a chance for a charge to go missing or a result to land in the wrong place.</p>
+    <p>PMS4Vet takes a different approach. The consultation, the test request, the prescription and the bill are all attached to the same visit, so the history of a patient lives in one spot. Independent clinics, small group practices and animal hospitals can review the full feature set and pricing on the <a href="https://pms4vet.com/en-us" target="_blank" rel="noopener">browser-based practice platform built for US vet teams</a>, including a 30-day trial on every plan.</p>
+    <p>Because the software is cloud hosted, there is nothing to install. The front desk computer, an exam room tablet and a phone on the go all open the same system, whether the practice has one location or several.</p>
+  </div>
+</div></section>
+
+<section class="route" id="route"><div class="wrap">
+  <header class="rv">
+    <div class="kicker mono"><i style="background:var(--violet)"></i>The visit route</div>
+    <h2>Ride along with a single appointment</h2>
+  </header>
+  <div class="line">
+    <article class="stop rv">
+      <div>
+        <span class="code mono">Stop 01 · Front desk</span>
+        <h3>The day planned around who sees whom</h3>
+        <p>The calendar is laid out by veterinarian and staff member, with color showing status, so reception can spot who is waiting, who is being seen and which visits are already billed.</p>
+        <ul>
+          <li>Day and week views with status filters</li>
+          <li>Booking requests from a public page and the owner portal</li>
+          <li>Reminders for the whole day sent in one action</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="https://pms4vet.com/images/marketing/calendar-960.webp" width="960" height="600" loading="lazy" alt="PMS4Vet appointment calendar arranged by veterinarian with color-coded visit status"></figure>
+    </article>
+    <article class="stop flip rv">
+      <div>
+        <span class="code mono">Stop 02 · Exam room</span>
+        <h3>The whole patient on a single screen</h3>
+        <p>Species, breed, age, weight, allergies, insurance and owner details sit together with the history. The next action, whether a follow-up, a consult or a lab request, is one click away.</p>
+        <ul>
+          <li>Consultations, vaccinations and procedures recorded</li>
+          <li>Signed consent forms stored with the patient</li>
+          <li>A printable patient card for the owner</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="https://pms4vet.com/images/marketing/patient-960.webp" width="960" height="600" loading="lazy" alt="PMS4Vet patient record screen showing pet details, history and owner information"></figure>
+    </article>
+    <article class="stop rv">
+      <div>
+        <span class="code mono">Stop 03 · Bench and shelf</span>
+        <h3>Prescriptions and lab work stay connected</h3>
+        <p>A prescription written during the consult drops into the dispensing queue, and stock updates once it is handed over. Tests requested on the visit move through the lab and report back to the same record.</p>
+        <ul>
+          <li>Medicine and vaccine stock with every movement logged</li>
+          <li>Barcode labels for medicines and retail items</li>
+          <li>Approved lab reports carry a scannable verification code</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="https://pms4vet.com/images/marketing/pharmacy-960.webp" width="960" height="600" loading="lazy" alt="PMS4Vet pharmacy dispensing queue linked to veterinary prescriptions"></figure>
+    </article>
+    <article class="stop flip rv">
+      <div>
+        <span class="code mono">Stop 04 · Checkout</span>
+        <h3>An invoice that already knows the visit</h3>
+        <p>Everything performed, from the consult to procedures, vaccines and medicines, gathers on the invoice with tax applied line by line. Print it, email it to the client, record payment or process a return.</p>
+        <ul>
+          <li>Payments, credit notes and refunds together</li>
+          <li>Daily summary and performance reporting</li>
+          <li>Ledger and financial statements with the accounting add-on</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="https://pms4vet.com/images/marketing/invoice-960.webp" width="960" height="600" loading="lazy" alt="PMS4Vet veterinary invoice listing consultation, procedures and medicines with tax"></figure>
+    </article>
+  </div>
+</div></section>
+
+<section class="roles"><div class="wrap">
+  <div class="rv">
+    <div class="kicker mono"><i style="background:var(--sun)"></i>Interchange</div>
+    <h2>Every role boards at its own platform</h2>
+  </div>
+  <div class="grid">
+    <div class="chip rv"><div class="dot" style="border-color:var(--red)"></div><h3>Veterinarians and nurses</h3><p>Clinical screens for consults, procedures and inpatient care.</p></div>
+    <div class="chip rv"><div class="dot" style="border-color:var(--teal)"></div><h3>Lab and radiology techs</h3><p>Test queues, results and imaging records in reach.</p></div>
+    <div class="chip rv"><div class="dot" style="border-color:var(--violet)"></div><h3>Pharmacists</h3><p>Dispensing queue, stock levels and labels.</p></div>
+    <div class="chip rv"><div class="dot" style="border-color:var(--sun)"></div><h3>Reception and finance</h3><p>Calendar, check-in, invoices and reports.</p></div>
+    <div class="chip wide rv"><div class="dot" style="border-color:var(--sun)"></div><h3>Fourteen ready-made roles</h3><p>Assign a role to each team member, groomers included, and they see exactly what their job needs. An activity log records who changed what, and when, across the whole practice.</p></div>
+    <div class="chip wide rv"><div class="dot" style="border-color:#fff"></div><h3>Owners stay informed</h3><p>A pet parent portal lets clients view shared visits, lab reports, prescriptions and invoices, and request appointments. Private clinician notes never appear there.</p></div>
+  </div>
+</div></section>
+
+<section class="plans" id="plans"><div class="wrap">
+  <header class="rv">
+    <div class="kicker mono" style="color:#A9B3AE"><i style="background:var(--sun)"></i>Fares for US practices</div>
+    <h2>Three passes, each with a 30-day trial</h2>
+    <p>Pricing is listed in US dollars per month, with extra users added as the team grows. Fourteen core modules come on every plan.</p>
+  </header>
+  <div class="tickets">
+    <div class="ticket rv"><div class="band" style="background:var(--teal)"></div>
+      <span class="mono">Single-vet clinic</span><h3>Starter</h3>
+      <div class="price">$49 <small>/ month</small></div><span class="mono" style="color:var(--muted)">3 users, then $10 each</span>
+      <hr><ul><li>Appointments and scheduling</li><li>Patient and owner records</li><li>Consultations and notes</li><li>Invoicing and payments</li><li>Pet parent portal</li></ul>
+    </div>
+    <div class="ticket pop rv"><span class="tag mono">Most chosen</span><div class="band" style="background:var(--red)"></div>
+      <span class="mono">Growing multi-vet team</span><h3>Professional</h3>
+      <div class="price">$99 <small>/ month</small></div><span class="mono" style="color:var(--muted)">10 users, then $8 each</span>
+      <hr><ul><li>Everything in Starter</li><li>Laboratory and results</li><li>PACS and DICOM imaging</li><li>Retail store and inventory</li><li>Priority support</li></ul>
+    </div>
+    <div class="ticket rv"><div class="band" style="background:var(--violet)"></div>
+      <span class="mono">Multi-branch hospital</span><h3>Enterprise</h3>
+      <div class="price">$199 <small>/ month</small></div><span class="mono" style="color:var(--muted)">25 users, then $6 each</span>
+      <hr><ul><li>Everything in Professional</li><li>Grooming, boarding and shelter</li><li>General ledger and statements</li><li>Multi-branch management</li><li>Dedicated account manager</li></ul>
+    </div>
+  </div>
+  <div class="addons rv"><span class="mono" style="color:#A9B3AE">Add-ons:</span><span>PACS and DICOM imaging</span><span>Retail store</span><span>Grooming, boarding and shelter</span><span>Full accounting</span></div>
+  <a class="btn light rv" href="https://pms4vet.com/en-us" target="_blank" rel="noopener">See how PMS4Vet fits your practice</a>
+  <p class="note">Prices reflect the US plans published at the time of writing. A custom plan with only the modules a practice uses can also be requested.</p>
+</div></section>
+
+<section class="setup"><div class="wrap">
+  <div class="rv">
+    <div class="kicker mono"><i></i>Boarding in three stops</div>
+    <h2>From sign-up to a full working day</h2>
+  </div>
+  <div class="steps rv">
+    <div class="step"><div class="n">01</div><h3>Set up the practice</h3><p>Register in three short steps covering account, practice and plan. Then add locations, opening hours, team invitations and price lists.</p></div>
+    <div class="step"><div class="n">02</div><h3>Run the day in one place</h3><p>Book, check in, consult, order tests, prescribe and bill. Each step continues from the previous one on the same record.</p></div>
+    <div class="step"><div class="n">03</div><h3>Give time back to patients</h3><p>With schedule, records and paperwork joined up, staff look in one place instead of several and spend more of the day on the animals.</p></div>
+  </div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+  <div class="rv">
+    <div class="kicker mono"><i style="background:var(--teal)"></i>Before you board</div>
+    <h2>Common questions from US clinics</h2>
+  </div>
+  <div class="rv">
+    <details open><summary>How long is the free trial?</summary><p>Every plan begins with a 30-day free trial. You can explore the system first, and nothing is charged until a plan is chosen.</p></details>
+    <details><summary>Does a US clinic need to install anything?</summary><p>No. PMS4Vet is cloud software that opens in a web browser on a desktop, tablet or phone.</p></details>
+    <details><summary>Can several branches share one account?</summary><p>Yes. Multi-branch management comes with the Enterprise plan, and branches can share stock and view consolidated figures.</p></details>
+    <details><summary>Who owns the clinic data?</summary><p>The practice does. Records are not sold or used for advertising, and an export can be requested while the account is open.</p></details>
+    <details><summary>Is there a cancellation fee?</summary><p>No fee and no notice period. Cancelling closes the account immediately, so export anything you need first.</p></details>
+    <details><summary>Can pet owners view their records?</summary><p>Yes, through the pet parent portal, included from Starter. Owners see only the visits the practice marks as shared.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>PMS4Vet · Cloud veterinary practice management · General enquiries: info@pms4vet.com</span>
+  <span>&copy; 2026 PMS4Vet</span>
+</div></footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+  var sc=document.getElementById('scatter');
+  var io2=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){setTimeout(function(){sc.classList.add('merge')},700);io2.disconnect();}})},{threshold:.6});
+  io2.observe(sc);
+})();
+</script>
+</body>
+</html>
